@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Happy New Year 2027, Rabby</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Hind+Siliguri:wght@300;400&family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+  <style>:root{--bg:#050505;--char:#101010;--gold:#D4AF37;--champ:#C5A46D;--ivory:#F5F0E6;--mute:#929292;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--bg);color:var(--ivory);overflow-x:hidden}
+body{font:300 1rem/1.7 Manrope,'Hind Siliguri',sans-serif}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.15}h2{font-size:clamp(2rem,5vw,3.8rem);text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.screen{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2rem;padding:6rem 1.5rem}
+.line{font:italic 400 clamp(1.5rem,4vw,2.4rem)/1.4 var(--serif)}
+.span{font-size:clamp(2.8rem,10vw,7rem);color:var(--gold)}
+.btn{border:1px solid var(--champ);padding:.9rem 2rem;min-height:48px;transition:.3s}.btn:hover{background:var(--gold);color:var(--bg)}
+#story{background:linear-gradient(transparent,#101010cc,transparent)}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);width:min(1100px,100%);margin:3rem 0}
+.timeline li{position:relative;border-top:1px solid #c5a46d66;padding-top:1.4rem;font:1.35rem var(--serif);color:var(--mute)}
+.timeline li::before{content:'';position:absolute;top:-4px;left:calc(50% - 4px);width:7px;height:7px;border-radius:50%;background:var(--champ)}
+.timeline .first,.timeline .last{color:var(--gold);font-size:1.7rem}
+.timeline small{display:block;font:.7rem/1.4 Manrope,sans-serif;color:var(--ivory)}
+.motto,#wish p{color:var(--mute);max-width:36rem}
+#message{text-align:left}
+article{max-width:38rem;border-left:1px solid #c5a46d55;padding-left:clamp(1.2rem,5vw,3rem);font:300 1.18rem/2.1 'Hind Siliguri',sans-serif}
+article>*{margin-bottom:1.4rem}article h2{color:var(--champ)}.signoff{color:var(--gold)}.from{color:var(--mute)}
+#reveal{background:radial-gradient(ellipse at center,#d4af3718,transparent 65%);gap:1rem}
+#reveal h2{font-size:clamp(2.4rem,8vw,5rem)}
+.year{font:600 clamp(6rem,31vw,23rem)/1 var(--serif);font-variant-numeric:lining-nums;background:linear-gradient(105deg,#8a6d1f 20%,#D4AF37 40%,#fff1b8 50%,#D4AF37 60%,#8a6d1f 80%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.count{display:flex;gap:clamp(1rem,5vw,3rem);color:var(--mute);font-size:.8rem}.count b{display:block;font:400 2.4rem var(--serif);color:var(--ivory)}
+#wish .stay{color:var(--ivory);font-size:1.2rem}#wish .sign{color:var(--gold);font:italic 2.2rem var(--serif)}
+.music{position:fixed;z-index:5;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));min-height:44px;padding:0 1rem;border:1px solid #c5a46d66;background:var(--char);font-size:.8rem}
+nav{position:fixed;z-index:5;right:.25rem;top:50%;translate:0 -50%;display:flex;flex-direction:column}
+nav button{width:24px;height:32px}nav button::after{content:'';display:block;width:6px;height:6px;margin:auto;border-radius:50%;background:#92929288}nav [aria-current=true]::after{background:var(--gold);scale:1.6}
+.cursor{position:fixed;z-index:9;left:-14px;top:-14px;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;opacity:0;transition:transform .12s ease-out}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+@media (max-width:800px){.timeline{grid-template-columns:1fr;width:11rem;text-align:left;margin:1rem 0}
+ .timeline li{border-top:0;border-left:1px solid #c5a46d66;padding:.6rem 0 .6rem 1.5rem}.timeline li::before{top:1.4rem;left:-4px}}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(5px)}}
+@keyframes sweep{to{background-position:0 0}}
+.a1{animation:rise 1.6s .6s both}.a2{animation:rise 1.6s 2.8s both}.a3{animation:rise 1.6s 4.4s both}.a4{animation:rise 1s 5.4s both}
+.r{opacity:0;transform:translateY(16px);transition:opacity 1s,transform 1s,background-color .3s,color .3s}.r.in{opacity:1;transform:none}
+.timeline li{opacity:0;transition:opacity .7s calc(var(--i)*.16s)}.timeline.in li{opacity:1}
+#reveal>*{opacity:0;transition:opacity 1.8s}#reveal.in>*{opacity:1}
+#reveal.in .year{animation:sweep 3s 1s ease-in-out forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+
+/* Frame */
+body::after{content:'';position:fixed;inset:10px;border:1px solid #d4af3740;pointer-events:none;z-index:4}
+.screen{position:relative;overflow:hidden}
+/* Opening: year dial */
+#intro{background:radial-gradient(circle,#d4af3724,transparent 60%)}
+#intro>:not(.dial){position:relative}
+.dial{--R:min(46vw,43vh);position:absolute;left:50%;top:50%;width:calc(var(--R)*2);height:calc(var(--R)*2);margin:calc(var(--R)*-1);border:1px solid #d4af3766;border-radius:50%;animation:spin 90s linear infinite}
+.dial::before,.dial::after{content:'';position:absolute;inset:24px;border:1px dashed #c5a46d40;border-radius:50%}.dial::after{inset:-9px;border-style:solid;border-color:#c5a46d22}
+.dial span{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:rotate(var(--a)) translateY(calc(var(--R)*-1));font:600 .9rem var(--serif);color:var(--champ);background:var(--bg);padding:0 .3rem}
+@keyframes spin{to{rotate:360deg}}
+.span{text-shadow:0 2px 30px #000}
+.btn,.seal{cursor:pointer}.btn{background:#0a0a0acc;outline:1px solid #d4af3755;outline-offset:5px}
+/* Timeline */
+.now b{display:block;font:600 clamp(5rem,22vw,13rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold);font-variant-numeric:lining-nums}
+.now span{color:var(--champ)}
+.timeline li{cursor:pointer;transition:opacity .7s calc(var(--i)*.1s),color .3s}
+.timeline li.lit{border-color:var(--gold);color:var(--ivory)}.timeline li.lit::before{background:var(--gold)}
+.timeline li.on{color:var(--gold)}.timeline li.on::before{box-shadow:0 0 0 6px #d4af3733}
+/* Letter */
+.seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;width:min(30rem,100%);aspect-ratio:4/3;border:1px solid #d4af3788;background:linear-gradient(32deg,transparent 49.8%,#d4af3755 50%,transparent 50.2%) left/50% 100% no-repeat,linear-gradient(-32deg,transparent 49.8%,#d4af3755 50%,transparent 50.2%) right/50% 100% no-repeat,var(--char);box-shadow:0 30px 70px #000;transition:transform .4s}
+.seal:hover{transform:translateY(-6px)}
+.seal i{display:grid;place-items:center;width:6rem;height:6rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dc8a,#D4AF37 45%,#7a5f16);color:#211a05;font:600 3rem var(--serif);box-shadow:0 8px 24px #000a,inset 0 0 0 5px #00000022}
+article{background:#f5f0e6;color:#1d1a14;border:0;padding:clamp(1.5rem,6vw,3.5rem);box-shadow:0 40px 90px #000,0 0 0 8px #101010,0 0 0 9px #d4af3788;animation:rise 1s both}
+article h2,article .signoff{color:#6f5610}article .from{color:#5d574b}
+/* Reveal and ending */
+.count>div{border:1px solid #d4af3755;padding:.6rem 0;width:clamp(4.2rem,18vw,7rem);background:#101010cc}
+#wish::before,#wish::after{content:'';position:absolute;width:min(70vw,28rem);aspect-ratio:1;border:1px solid #d4af3744;border-radius:50%;top:50%;left:50%;translate:-75% -50%;pointer-events:none}
+#wish::after{translate:-25% -50%}
+</style>
+</head>
+<body>
+  <canvas class="particles" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"></div>
+  <button class="music" aria-pressed="false">▶ Play music</button>
+  <nav aria-label="Sections" hidden></nav>
+  <main>
+    <section id="intro" class="screen">
+      <div class="dial" aria-hidden="true"></div>
+      <p class="line a1">Some friendships are not measured in days...</p>
+      <p class="line a2">They are measured in years.</p>
+      <h1 class="span a3">2016 — 2027</h1>
+      <button class="btn a4" id="enter">Enter the story</button>
+    </section>
+    <section id="story" class="screen" hidden>
+      <h2 class="r">11 Years. Countless Moments. One Friendship.</h2>
+      <div class="now r" aria-live="polite"><b id="yr">2016</b><span id="yn">The beginning</span></div>
+      <ol class="timeline r"></ol>
+      <p class="motto r">Another year begins, but some friendships never get old.</p>
+    </section>
+    <section id="message" class="screen" hidden>
+      <button class="seal" id="open"><i>R</i><span>Rabby, this letter is for you.<br>Tap to open it.</span></button>
+      <article lang="bn" hidden>
+      <h2 class="r" lang="en">Dear Rabby,</h2>
+      <p class="r">২০১৬ থেকে ২০২৭ — ভাবতেই অবাক লাগে, এতগুলো বছর পার হয়ে গেল!</p>
+      <p class="r">জীবনে অনেক কিছু বদলায়, সময় বদলায়, মানুষ বদলায়। কিন্তু কিছু মানুষ থাকে, যাদের সাথে পরিচয়টা জীবনের একটা সুন্দর অংশ হয়ে যায়।</p>
+      <p class="r">তুই তাদের মধ্যে একজন।</p>
+      <p class="r">নতুন বছরে তোর জন্য অনেক অনেক শুভকামনা রইল। আশা করি ২০২৭ তোর জীবনে নতুন সুযোগ, সফলতা, শান্তি আর অনেক সুন্দর মুহূর্ত নিয়ে আসবে।</p>
+      <p class="r">যা কিছু করার স্বপ্ন দেখিস, সেগুলোর দিকে এগিয়ে যা। নিজের মতো থাকিস, ভালো থাকিস, আর জীবনে অনেক দূর এগিয়ে যাস।</p>
+      <p class="r">আমাদের এই ১১ বছরের বন্ধুত্বটা যেন সামনে আরও অনেক বছর এভাবেই থাকে।</p>
+      <p class="signoff r">Happy New Year 2027, Brother! 🖤</p>
+      <p class="from r">— From your friend</p>
+      </article>
+    </section>
+    <section id="reveal" class="screen" hidden>
+      <h2></h2>
+      <div class="year">2027</div>
+      <div class="count" role="timer"></div>
+    </section>
+    <section id="wish" class="screen" hidden>
+      <h2 class="r">Here's to another chapter of brotherhood.</h2>
+      <p class="r">2016 was the beginning. 2027 is just another chapter.</p>
+      <p class="r stay">Stay blessed. Stay legendary, Rabby.</p>
+      <p class="r sign">— Lord Black</p>
+      <button class="btn r" id="replay">Replay the story</button>
+    </section>
+  </main>
+  <script>const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sections = $$('main section'), story = sections.slice(1), nav = $('nav');
+
+// Timeline
+for (let y = 2016; y <= 2027; y++) {
+  const note = y === 2016 ? 'The beginning' : y === 2027 ? 'A new chapter' : '';
+  $('.timeline').insertAdjacentHTML('beforeend',
+    `<li style="--i:${y - 2016}" class="${y === 2016 ? 'first' : y === 2027 ? 'last' : ''}"><span>${y}</span>${note && `<small>${note}</small>`}</li>`);
+}
+
+// Scroll reveal
+const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('in');
+}), { threshold: .2 });
+
+// Enter and replay
+$('#enter').onclick = () => {
+  story.forEach(s => s.hidden = false);
+  nav.hidden = false;
+  document.body.style.overflow = '';
+  $$('.r').forEach(el => reveal.observe(el));
+  $('#story').scrollIntoView({ behavior: 'smooth' });
+};
+$('#replay').onclick = () => location.reload();
+history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+document.body.style.overflow = 'hidden';
+
+// Progress dots
+sections.forEach(s => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Go to ' + s.id);
+  b.onclick = () => s.scrollIntoView({ behavior: 'smooth' });
+  nav.append(b);
+});
+addEventListener('scroll', () => {
+  let at = 0;
+  sections.forEach((s, i) => { if (!s.hidden && s.getBoundingClientRect().top < innerHeight / 2) at = i; });
+  [...nav.children].forEach((b, i) => b.setAttribute('aria-current', i === at));
+}, { passive: true });
+
+// Desktop cursor
+addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  $('.cursor').style.opacity = 1;
+  $('.cursor').style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+
+// Particles and bursts
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let w, h, dots = [], sparks = [];
+function resize() {
+  const d = Math.min(devicePixelRatio, 2);
+  w = innerWidth; h = innerHeight;
+  canvas.width = w * d; canvas.height = h * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  dots = Array.from({ length: w < 700 ? 40 : 90 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.4 + .3, v: Math.random() * .25 + .05 }));
+  draw();
+}
+function dot(x, y, r, a) {
+  ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+}
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#D4AF37';
+  dots.forEach(p => { if (!still) p.y = (p.y - p.v + h) % h; dot(p.x, p.y, p.r, .5); });
+  sparks = sparks.filter(p => p.life > 0);
+  sparks.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .98; p.life -= .012; dot(p.x, p.y, 1.5, Math.max(p.life, 0)); });
+}
+function burst() {
+  if (still) return;
+  const x = w * (.2 + Math.random() * .6), y = h * (.15 + Math.random() * .3);
+  for (let i = 0; i < 60; i++) {
+    const a = Math.random() * 6.28, s = Math.random() * 3 + .5;
+    sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1 });
+  }
+}
+addEventListener('resize', resize);
+resize();
+if (!still) (function loop() { draw(); requestAnimationFrame(loop); })();
+
+// Countdown: midnight in Asia/Dhaka (UTC+6)
+const target = Date.parse('2027-01-01T00:00:00+06:00');
+let seen = false, ticks = 0;
+function tick() {
+  const s = Math.max(0, Math.floor((target - Date.now()) / 1000)), party = s === 0;
+  $('#reveal h2').innerHTML = party ? 'Happy<br>New Year' : 'Almost there';
+  $('.count').hidden = party;
+  $('.count').innerHTML = [['days', s / 86400], ['hours', s / 3600 % 24], ['minutes', s / 60 % 60], ['seconds', s % 60]]
+    .map(([k, v]) => `<div><b>${String(Math.floor(v)).padStart(2, '0')}</b>${k}</div>`).join('');
+  if (seen && party && ticks++ % 3 === 0) burst();
+}
+tick();
+setInterval(tick, 1000);
+new IntersectionObserver(([e]) => {
+  seen = e.isIntersecting;
+  if (seen) { $('#reveal').classList.add('in'); burst(); }
+}, { threshold: .4 }).observe($('#reveal'));
+
+// Music: generated in the browser, starts only on click
+let audio;
+$('.music').onclick = async () => {
+  const play = $('.music').getAttribute('aria-pressed') !== 'true';
+  if (!audio) {
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    [130.81, 196, 261.63, 329.63].forEach(f => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = f; g.gain.value = .018;
+      o.connect(g).connect(audio.destination); o.start();
+    });
+  }
+  await (play ? audio.resume() : audio.suspend());
+  $('.music').setAttribute('aria-pressed', play);
+  $('.music').textContent = play ? '❚❚ Pause music' : '▶ Play music';
+};
+
+// Year dial behind the opening
+$('.dial').innerHTML = Array.from({ length: 12 }, (_, i) => `<span style="--a:${i * 30}deg">${2016 + i}</span>`).join('');
+
+// Timeline: walks through the years once, then any year can be tapped
+const years = $$('.timeline li');
+let walk;
+function pick(i) {
+  years.forEach((li, n) => { li.classList.toggle('lit', n <= i); li.classList.toggle('on', n === i); });
+  $('#yr').textContent = 2016 + i;
+  $('#yn').textContent = i === 0 ? 'The beginning' : i === 11 ? 'A new chapter' : `Year ${i + 1} of this friendship`;
+}
+years.forEach((li, i) => {
+  li.tabIndex = 0;
+  li.onclick = li.onkeydown = e => {
+    if (e.type === 'keydown' && e.key !== 'Enter') return;
+    clearInterval(walk); pick(i);
+  };
+});
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  o.disconnect();
+  if (still) return pick(11);
+  let i = 0; pick(0);
+  walk = setInterval(() => { pick(++i); if (i === 11) clearInterval(walk); }, 450);
+}, { threshold: .4 }).observe($('.timeline'));
+
+// Open the letter
+$('#open').onclick = () => {
+  $('#open').hidden = true;
+  $('article').hidden = false;
+  $('#message').scrollIntoView({ behavior: 'smooth' });
+  burst();
+};
+</script>
+</body>
+</html>
